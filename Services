@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<title>Our Services | The Fix Guys – Erina Fair</title>
+<style>
+  @font-face { font-family:'Glancyr';   font-style:italic; font-weight:400; src:local('Glancyr-LightItalic'); }
+  @font-face { font-family:'GlancyrUI'; font-style:italic; font-weight:500; src:local('Glancyr-Italic'); }
+  @font-face { font-family:'JustSans';  font-weight:400;   src:local('JUST Sans Medium'); }
+
+  :root {
+    --bg:         #fffefa;
+    --bg-dark:    #301d1d;
+    --red:        #e31211;
+    --red-dark:   #7d0303;
+    --red-pale:   #f5efef;
+    --near-black: #141414;
+    --grey-dark:  #4d4d4d;
+    --grey-mid:   #e6e6e6;
+    --grey-light: #f8f7f7;
+    --white:      #ffffff;
+    --font-disp:  'Glancyr',   Georgia, serif;
+    --font-ui:    'GlancyrUI', Georgia, serif;
+    --font-body:  'JustSans', 'Helvetica Neue', helvetica, arial, sans-serif;
+    --radius:     12px;
+    --radius-lg:  18px;
+    --shadow:     0 2px 16px rgba(0,0,0,0.06);
+    --shadow-hov: 0 10px 32px rgba(227,18,17,0.12);
+    --ease:       cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--near-black);
+    font-family: var(--font-body);
+    width: 100%;
+    overflow-x: hidden;
+    /* No min-height — lets iframe report exact content height */
+  }
+
+  /* ── WRAP ── */
+  .grid-wrap {
+    padding: clamp(24px,4vw,56px) clamp(16px,5vw,72px) clamp(40px,6vw,72px);
+  }
+
+  .section-label {
+    font-size: clamp(10px,1.2vw,12px);
+    font-weight: 700;
+    color: var(--grey-dark);
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: clamp(16px,2.5vw,28px);
+  }
+
+  /* ── GRID — always 3 cols, collapses cleanly ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(12px,2vw,20px);
+    margin-bottom: clamp(24px,4vw,44px);
+  }
+
+  @media (max-width: 700px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 420px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARD ── */
+  .service-card {
+    background: var(--white);
+    border: 1.5px solid var(--grey-mid);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px,3vw,32px) clamp(18px,2.5vw,28px);
+    text-decoration: none;
+    color: var(--near-black);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px,1.5vw,14px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: cardIn 0.42s var(--ease) forwards;
+    transition: border-color 0.2s var(--ease),
+                box-shadow   0.2s var(--ease),
+                transform    0.2s var(--ease);
+  }
+
+  @keyframes cardIn {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .service-card:nth-child(1) { animation-delay:0.04s; }
+  .service-card:nth-child(2) { animation-delay:0.09s; }
+  .service-card:nth-child(3) { animation-delay:0.14s; }
+  .service-card:nth-child(4) { animation-delay:0.19s; }
+  .service-card:nth-child(5) { animation-delay:0.24s; }
+  .service-card:nth-child(6) { animation-delay:0.29s; }
+
+  /* red sweep underline */
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--red);
+    transition: width 0.3s var(--ease);
+  }
+
+  /* arrow */
+  .service-card::after {
+    content: '→';
+    position: absolute;
+    top: clamp(14px,2vw,20px);
+    right: clamp(16px,2.5vw,24px);
+    font-size: clamp(13px,1.6vw,17px);
+    color: var(--grey-mid);
+    font-family: var(--font-body);
+    transition: color 0.2s, transform 0.2s var(--ease);
+  }
+
+  .service-card:hover {
+    border-color: var(--red);
+    box-shadow: var(--shadow-hov);
+    transform: translateY(-3px);
+  }
+
+  .service-card:hover::before { width: 100%; }
+
+  .service-card:hover::after {
+    color: var(--red);
+    transform: translateX(3px);
+  }
+
+  /* ── ICON ── */
+  .card-icon {
+    width: clamp(42px,5vw,54px);
+    height: clamp(42px,5vw,54px);
+    background: var(--red-pale);
+    border-radius: clamp(10px,1.4vw,13px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(20px,2.5vw,26px);
+    flex-shrink: 0;
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .service-card:hover .card-icon {
+    background: var(--red);
+    transform: scale(1.07);
+  }
+
+  /* ── TEXT ── */
+  .card-title {
+    font-family: var(--font-disp);
+    font-style: italic;
+    font-size: clamp(17px,2.2vw,22px);
+    font-weight: 400;
+    color: var(--near-black);
+    line-height: 1.2;
+    padding-right: clamp(18px,2.5vw,28px);
+  }
+
+  .card-desc {
+    font-size: clamp(12px,1.4vw,14px);
+    color: var(--grey-dark);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(11px,1.3vw,13px);
+    font-weight: 700;
+    color: var(--red);
+    margin-top: 2px;
+    transition: gap 0.2s var(--ease);
+  }
+
+  .service-card:hover .card-cta { gap: 9px; }
+
+  /* ── WALK-IN BANNER ── */
+  .walkin-banner {
+    background: var(--bg-dark);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px,3vw,36px) clamp(20px,4vw,48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(16px,3vw,32px);
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .walkin-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 16px,
+      rgba(255,255,255,0.015) 16px, rgba(255,255,255,0.015) 32px
+    );
+    pointer-events: none;
+  }
+
+  .walkin-left { position: relative; }
+
+  .walkin-left h3 {
+    font-family: var(--font-disp);
+    font-style: italic;
+    font-size: clamp(20px,3vw,34px);
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 5px;
+    line-height: 1.15;
+  }
+
+  .walkin-left p {
+    font-size: clamp(12px,1.5vw,15px);
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .walkin-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(7px,1.2vw,11px);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  @media (min-width:560px) { .walkin-right { align-items: flex-end; } }
+
+  .walkin-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-ui);
+    font-style: italic;
+    font-size: clamp(14px,2vw,20px);
+    font-weight: 500;
+    padding: clamp(10px,1.5vw,14px) clamp(16px,2.5vw,26px);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .walkin-phone:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .walkin-address {
+    font-size: clamp(11px,1.3vw,13px);
+    color: rgba(255,255,255,0.38);
+  }
+
+
+</style>
+</head>
+<body>
+
+<div class="grid-wrap">
+
+  <div class="section-label">Our Services</div>
+
+  <div class="services-grid">
+
+    <a class="service-card" href="https://www.thefixguys.com.au/key-cutting" target="_blank" rel="noopener">
+      <div class="card-icon">🗝️</div>
+      <div class="card-title">Key Cutting</div>
+      <div class="card-desc">Precision key cutting for homes, sheds, and offices. Bring in your original and we'll have a copy cut while you wait.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+    <a class="service-card" href="https://www.thefixguys.com.au/car-key-cut-and-program" target="_blank" rel="noopener">
+      <div class="card-icon">🚗</div>
+      <div class="card-title">Car Keys</div>
+      <div class="card-desc">Spare keys, lost keys, transponder programming and remote coding — done while you wait. No dealership prices.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+    <a class="service-card" href="https://www.thefixguys.com.au/watch-battery-replacement" target="_blank" rel="noopener">
+      <div class="card-icon">🔋</div>
+      <div class="card-title">Watch Batteries</div>
+      <div class="card-desc">Most batteries replaced in minutes. Analog, digital, G-Shock, dive watches — we handle them all.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+    <a class="service-card" href="https://www.thefixguys.com.au/watch-repairs-and-adjustments" target="_blank" rel="noopener">
+      <div class="card-icon">⌚</div>
+      <div class="card-title">Watch Repairs</div>
+      <div class="card-desc">Straps, clasps, pressure testing and ultrasonic cleaning — all done in store while you wait.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+    <a class="service-card" href="https://www.thefixguys.com.au/engraving-in-erina" target="_blank" rel="noopener">
+      <div class="card-icon">✒️</div>
+      <div class="card-title">Engraving</div>
+      <div class="card-desc">Custom engraving for gifts, tags, tools and more. Rings, bracelets, keyrings, plaques — personalised on the spot.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+    <a class="service-card" href="https://www.thefixguys.com.au/shoe-and-accessory-repairs" target="_blank" rel="noopener">
+      <div class="card-icon">👟</div>
+      <div class="card-title">Shoe &amp; Bag Repairs</div>
+      <div class="card-desc">Belts, bags, zips, shoe stitching, heel caps, leather work — brought back to life without the replacement cost.</div>
+      <div class="card-cta">Learn more →</div>
+    </a>
+
+  </div>
+
+  <div class="walkin-banner">
+    <div class="walkin-left">
+      <h3>Walk-ins always welcome.</h3>
+      <p>No booking needed. Most jobs done while you wait.</p>
+    </div>
+    <div class="walkin-right">
+      <a class="walkin-phone" href="tel:0415409879">📞 0415 409 879</a>
+      <div class="walkin-address">Next to BIG W &middot; Erina Fair &middot; Erina 2250</div>
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+var lastHeight = 0;
+var stable = 0;
+
+function sendHeight() {
+  var h = document.body.offsetHeight;
+  if (h === lastHeight) {
+    stable++;
+    // Stop checking once height has been stable for 5 consecutive reads
+    if (stable >= 5) return;
+  } else {
+    stable = 0;
+    lastHeight = h;
+    window.parent.postMessage({ type: 'tfg-resize', height: h }, '*');
+  }
+}
+
+// Check height every 200ms, stop after 3 seconds
+var checks = 0;
+var timer = setInterval(function() {
+  sendHeight();
+  checks++;
+  if (checks >= 15) clearInterval(timer);
+}, 200);
+
+// Also fire once on resize (debounced)
+var resizeTimer;
+window.addEventListener('resize', function() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function() {
+    lastHeight = 0;
+    stable = 0;
+    sendHeight();
+  }, 200);
+});
+</script>
+</body>
+</html>
